@@ -1,0 +1,36 @@
+config:
+  gcp:project: pulumi-devops
+  spanner:instances:
+    primary:
+      name: devops-primary
+      displayName: DevOps Primary Instance
+      config: regional-us-central1
+      edition: ENTERPRISE
+      instanceType: PROVISIONED
+      nodes: 1
+      labels:
+        environment: devops
+        team: platform
+    analytics:
+      name: devops-analytics
+      displayName: DevOps Analytics Instance
+      config: nam3
+      edition: STANDARD
+      instanceType: PROVISIONED
+      autoscalingConfig:
+        autoscalingLimits:
+          minProcessingUnits: 1000
+          maxProcessingUnits: 3000
+        autoscalingTargets:
+          highPriorityCpuUtilizationPercent: 70
+      labels:
+        environment: devops
+        workload: analytics
+    sandbox:
+      name: devops-sandbox
+      displayName: DevOps Free Sandbox
+      config: regional-us-east1
+      instanceType: FREE_INSTANCE
+      labels:
+        environment: devops
+        tier: sandbox
